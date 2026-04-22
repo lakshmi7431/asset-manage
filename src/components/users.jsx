@@ -34,7 +34,7 @@ function Users() {
     if (location.state?.openAddUser) {
       openPanel("add");
       // clear the state so refresh doesn't re-open it
-      navigate("/users", { replace: true, state: {} });
+      navigate("/app/users", { replace: true, state: {} });
     }
   }, [location.state]);
   // redirect non-superusers away
@@ -222,8 +222,12 @@ function Users() {
                   <th>Name</th>
                   <th>Email</th>
                   <th>Phone</th>
-                  <th>Super user</th>
-                  <th>Active</th>
+                  {/* <th>Super user</th> */}
+                  <th>Role</th>
+                  <th>STATUS</th>
+                  <th>created</th>
+                  <th>updated</th>
+                  {/* <th>Role</th> */}
                 </tr>
               </thead>
               <tbody>
@@ -233,9 +237,16 @@ function Users() {
                     <td>{u.first_name} {u.last_name}</td>
                     <td className="td-muted">{u.email}</td>
                     <td className="td-muted">{u.number}</td>
-                    <td>
+                    {/* <td>
                       <span className={u.is_super_user ? "badge badge-super" : "badge badge-regular"}>
                         {u.is_super_user ? "Yes" : "No"}
+                      </span>
+                    </td> */}
+                    <td>
+                      <span className={u.role_name === "superadmin" ? "badge badge-super" :
+                                         u.role_name === "admin"      ? "badge badge-admin" :
+                                         u.role_name === "employee"   ? "badge badge-employee" :  "badge badge-regular"}>
+                        {u.role_name || "N/A"}
                       </span>
                     </td>
                     <td>
@@ -243,7 +254,17 @@ function Users() {
                         {u.is_active ? "Active" : "Inactive"}
                       </span>
                     </td>
-                   
+                    <td>
+                      <span className="badge">
+                                {u.created_at ? new Date(u.created_at).toLocaleDateString() : "N/A"}
+                        </span>
+                    </td>
+                    <td>
+                      <span className="badge">
+                                {u.updated_at ? new Date(u.updated_at).toLocaleDateString() : "N/A"}
+                        </span>
+                    </td>
+
                   </tr>
                 ))}
               </tbody>
@@ -285,7 +306,7 @@ function Users() {
           <div className="form-field">
             <label className="form-label">Phone number <span className="required">*</span></label>
             <input className="form-input" type="text" name="number"
-              placeholder="+91 98765 43210" value={form.number} onChange={handleChange} />
+              placeholder=" 98765 43210" value={form.number} onChange={handleChange} />
           </div>
 
           {/* role */}

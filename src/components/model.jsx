@@ -43,17 +43,17 @@ const api = {
     const url = assetType
       ? `${API_BASE}/lists?type=${assetType}`
       : `${API_BASE}/lists`;
-    //console.log(url,"at the api")
+    // console.log(url,"at the api")
 
     const res = await fetch(url, { headers: authHeaders() });
-    //console.log(res,"at the api")
+    // console.log(res,"at the api")
 
     // const data1 = await res.json();
     // console.log(data1,"at the data1")
     if (!res.ok) throw new Error("Failed to load assets list");
     const data = await res.json();
-    //console.log(data,"Raw list response:") // ← check shape in console
-
+    // console.log(data,"Raw list response:") // ← check shape in console
+      
     
     if (Array.isArray(data)) return data;                          // [ {...}, {...} ]
     if (Array.isArray(data.assets)) return data.assets;           // { assets: [...] }
@@ -248,7 +248,7 @@ export default function AssetForm() {
                   </option>
                 ))}
               </select>
-              <span className="af-select-chevron">▾</span>
+              {/* <span className="af-select-chevron">▾</span> */}
             </div>
           )}
         </section>
@@ -265,7 +265,7 @@ export default function AssetForm() {
               <svg viewBox="0 0 20 20" fill="none" width="15" height="15">
                 <path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
               </svg>
-              Add New Asset
+              Add New Model
             </button>
 
             {/* ✅ List of Models — now calls handleListModels */}
@@ -363,7 +363,7 @@ export default function AssetForm() {
                     );
                   })}
                 </div>
-
+                <br></br>
                 <div className="af-submit-block">
                   <button
                     className="af-submit-btn"

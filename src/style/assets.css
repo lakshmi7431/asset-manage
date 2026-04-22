@@ -1,10 +1,117 @@
 /* assets.css */
 @import './pages.css';
 
-/* any assets-specific overrides go here */
-/* assets.css — asset-specific overrides only */
+/* =========================
+   ROOT THEME
+========================= */
+:root {
+  --bg:#0c0e12;
+  --surf:#13161d;
+  --surf2:#1a1e26;
+  --border:rgba(255,255,255,0.07);
 
-/* type pills */
+  --blue:#4f8aff;
+  --green:#2dd98f;
+  --amber:#ef9f27;
+
+  --text:#d6d9e0;
+  --muted:#8b93a7;
+}
+
+/* =========================
+   PAGE BASE
+========================= */
+.assets-page {
+  color: var(--text);
+}
+
+/* =========================
+   TABLE CARD
+========================= */
+.table-card {
+  background: var(--surf);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  overflow-x: auto;
+  width:80vw;
+}
+
+/* =========================
+   TABLE
+========================= */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table thead th {
+  background: var(--surf);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table tbody td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table tbody tr:hover {
+  background-color: rgba(224, 12, 12, 0.03);
+  transition: 0.2s;
+}
+
+/* =========================
+   SERIAL (CODE STYLE)
+========================= */
+.asset-serial {
+  font-family: "IBM Plex Mono", monospace;
+  background: #0f1218;
+  border: 1px solid var(--border);
+  padding: 3px 6px;
+  border-radius: 4px;
+  color: #cbd5e1;
+}
+
+/* =========================
+   STATUS BADGES
+========================= */
+.status-badge {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+}
+
+.status-badge::before {
+  content: "●";
+  margin-right: 6px;
+}
+
+.status-badge1.available {
+  color: var(--green);
+  
+}
+
+.status-badge1.assigned {
+  color: var(--blue);
+}
+
+.status-badge.repair {
+  color: var(--amber);
+}
+.status-badge.retired {
+  color: #ff5263;
+}
+
+/* =========================
+   TYPE BADGES
+========================= */
 .type-badge {
   display: inline-flex;
   align-items: center;
@@ -12,57 +119,238 @@
   font-size: 11px;
   padding: 3px 9px;
   border-radius: 999px;
+  border: 1px solid var(--border);
 }
-.type-keyboard    { background: rgba(55,138,221,0.12); color: #85b7eb; }
-.type-monitor     { background: rgba(83,74,183,0.15);  color: #AFA9EC; }
-.type-laptop_stand{ background: rgba(239,159,39,0.15); color: #EF9F27; }
 
-/* assignment pill (separate from badge-assigned) */
-.assign-available { background: rgba(29,158,117,0.15); color: #5DCAA5; }
-.assign-assigned  { background: rgba(226,75,74,0.12);  color: #f09595; }
+.type-keyboard    { color: #85b7eb; }
+.type-monitor     { color: #AFA9EC; }
+.type-laptop_stand{ color: var(--amber); }
 
-/* row action icon buttons */
+/* =========================
+   ASSIGNMENT BADGES
+========================= */
+.assign-available {
+  color: var(--green);
+}
+
+.assign-assigned {
+  color: #ff5263;
+  border: 1px solid rgba(255, 82, 99, 0.2);
+}
+
+/* =========================
+   SEARCH + FILTER
+========================= */
+.table-controls {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  width:73vw;
+}
+
+.search-input {
+  padding: 8px 12px;
+  background: var(--surf2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: white;
+  font-family: "IBM Plex Mono";
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 6px rgba(79,138,255,0.3);
+}
+
+.filter-select {
+  padding: 8px;
+  background: var(--surf2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: white;
+  margin-left: 62vw;
+}
+
+/* =========================
+   FORM
+========================= */
+.form-card {
+  background: var(--surf);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.form-title {
+  font-family: "IBM Plex Mono";
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.form-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.form-input {
+  width: 100%;
+  padding: 8px;
+  background: var(--surf2);
+  border: 1px solid var(--border);
+  color: white;
+  border-radius: 6px;
+}
+
+.form-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 6px rgba(79,138,255,0.3);
+  outline: none;
+}
+
+.form-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+}
+
+.add-asset-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.add-asset-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 180px;
+  background: var(--surf);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px;
+  z-index: 20;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.add-asset-option {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.add-asset-option:hover {
+  background: var(--surf2);
+}
+
+.bulk-upload-note,
+.bulk-upload-meta {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.bulk-upload-errors {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.bulk-upload-error-item {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(255, 82, 99, 0.06);
+  color: #f5b7bf;
+  font-size: 13px;
+}
+.add-asset-dropdown{
+  width:10vw;
+  height:10vh;
+ 
+}
+/* =========================
+   BUTTONS
+========================= */
+.btn-primary {
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-primary.active {
+  box-shadow: 0 0 6px rgba(79,138,255,0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: #cbd5e1;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-outline.active {
+  border-color: var(--blue);
+  box-shadow: 0 0 6px rgba(79,138,255,0.4);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+/* =========================
+   ICON BUTTON
+========================= */
 .icon-btn {
   width: 28px;
   height: 28px;
   border-radius: 6px;
-  border: 0.5px solid #334155;
+  border: 1px solid var(--border);
   background: transparent;
   color: #64748b;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
-  transition: background 0.12s, color 0.12s;
 }
-.icon-btn:hover { background: rgba(255,255,255,0.06); color: #e2e8f0; }
 
-/* search bar */
-.asset-search {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-.asset-search input {
-  max-width: 280px;
-  padding: 7px 12px;
-  background: #1e293b;
-  border: 0.5px solid #334155;
-  border-radius: 7px;
-  font-size: 13px;
+.icon-btn:hover {
+  background: rgba(255,255,255,0.06);
   color: #e2e8f0;
-  outline: none;
-  transition: border-color 0.2s;
-}
-.asset-search input:focus { border-color: #1D9E75; }
-.asset-count {
-  margin-left: auto;
-  font-size: 12px;
-  color: #475569;
 }
 
-/* actions column alignment */
-.td-actions { text-align: right; }
-.td-actions .icon-btn + .icon-btn { margin-left: 4px; }
+/* =========================
+   STATES
+========================= */
+.state-msg {
+  color: var(--muted);
+}
+
+.error-banner {
+  background: rgba(255,82,99,0.1);
+  color: #ff5263;
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.info-banner {
+  background: rgba(79,138,255,0.1);
+  color: var(--blue);
+  padding: 8px;
+  border-radius: 6px;
+}

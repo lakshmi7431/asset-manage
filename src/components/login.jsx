@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "../style/login.css";
-
+import { useNavigate } from "react-router-dom";
 // ── tiny JWT decoder — reads the payload without a library ──
 // JWT = header.payload.signature  (all base64url encoded)
 function decodeJwtPayload(token) {
@@ -13,6 +13,8 @@ function decodeJwtPayload(token) {
 }
 
 function Login({ onLoginSuccess }) {
+  const navigate = useNavigate(); 
+
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading]   = useState(false);
@@ -56,6 +58,7 @@ function Login({ onLoginSuccess }) {
       //   const role = payload.is_super_user ? "Super Admin" : "User";
 
        onLoginSuccess(superUser);
+       navigate("/app/assets"); // ← redirect to dashboard after login
       } else {
         setError("Invalid username or password. Please try again.");
       }
@@ -73,7 +76,7 @@ function Login({ onLoginSuccess }) {
   return (
     <div className="login-root">
       <div className="login-card">
-
+        <h1 className="login-title1">Asset management</h1>
         <div className="login-eyebrow">Welcome back</div>
         <h1 className="login-title">Sign in</h1>
         <p className="login-subtitle">Access your dashboard</p>

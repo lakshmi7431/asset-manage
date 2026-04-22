@@ -1,36 +1,47 @@
 import { Outlet } from "react-router-dom";
 import Sidebar from "./sidebar";
 import Header from "./header";
-import { useState } from "react";
-import '../style/layout.css';
+import { useState, useEffect } from "react";
+import "../style/layout.css";
 
 function Layout() {
-  const [isLoggedIn, setIsLoggedIn]   = useState(false);
+
+  // ✅ DEFINE TOKEN HERE (global inside component)
+  const token = localStorage.getItem("token");
+
+  const [isLoggedIn, setIsLoggedIn] = useState(!!token);
   const [isSuperUser, setIsSuperUser] = useState(false);
-  // const { isLoggedIn, isSuperUser, userName, userRole } = useAuth();  
+
+  useEffect(() => {
+    if (token) {
+      const payload = JSON.parse(atob(token.split(".")[1]));
+      setIsSuperUser(
+        payload.is_super_user === true ||
+        payload.role === "superadmin"
+      );
+    }
+  }, [token]);
+
   return (
     <div className="app-shell">
 
       <Header
         isLoggedIn={isLoggedIn}
         isSuperUser={isSuperUser}
-        // userName={userName}       
-        // userRole={userRole}
       />
 
       <div className="body">
-        {/* sidebar + main content only appear after login */}
         {isLoggedIn && <Sidebar isSuperUser={isSuperUser} />}
 
         <main>
           <Outlet
-  context={{
-    isLoggedIn,
-    setIsLoggedIn,
-    isSuperUser,
-    setIsSuperUser
-  }}
-/>
+            context={{
+              isLoggedIn,
+              setIsLoggedIn,
+              isSuperUser,
+              setIsSuperUser
+            }}
+          />
         </main>
       </div>
 

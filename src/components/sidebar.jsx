@@ -22,36 +22,36 @@ function Sidebar({ isSuperUser }) {
         </button>
       )} */}
         <button
-          className={active("/users")}
-          onClick={() => navigate("/users")}
+          className={active("/app/users")}
+          onClick={() => navigate("/app/users")}
         >
           Users
         </button>
       <button
-        className={active("/roles")}
-        onClick={() => navigate("/roles")}
+        className={active("/app/roles")}
+        onClick={() => navigate("/app/roles")}
       >
         Roles
       </button>
 
       <button
-        className={active("/organizations")}
-        onClick={() => navigate("/organizations")}
+        className={active("/app/organizations")}
+        onClick={() => navigate("/app/organizations")}
       >
         Organizations
       </button>
 
       <button
-        className={active("/assets")}
-        onClick={() => navigate("/assets")}
+        className={active("/app/assets")}
+        onClick={() => navigate("/app/assets")}
       >
         Assets
       </button>
        
 
       <button
-        className={active("/models")}
-        onClick={() => navigate("/models")}
+        className={active("/app/models")}
+        onClick={() => navigate("/app/models")}
       >
         Models
         </button>

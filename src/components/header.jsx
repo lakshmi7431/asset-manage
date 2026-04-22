@@ -19,7 +19,7 @@ export default function Header() {
         const token = localStorage.getItem("token");
 
         if (!token) {
-          navigate("/");
+          navigate("/app/assets");
           return;
         }
 
@@ -42,7 +42,7 @@ export default function Header() {
 
       } catch (err) {
         console.error("Failed to fetch user:", err);
-        navigate("/");
+        navigate("/app/assets");
       } finally {
         if (isMounted) setLoading(false);
       }
@@ -122,7 +122,7 @@ export default function Header() {
             />
 
             <div style={{ textAlign: "left" }}>
-              <p style={{ margin: 0, fontSize: 13, fontWeight: 500 }}>
+              <p  style={{ margin: 0, fontSize: 13, fontWeight: 500,color:"white" }}>
                 {`${user.first_name || ""} ${user.last_name || ""}`}
               </p>
               <p style={{ margin: 0, fontSize: 11, color: "#888" }}>
@@ -133,6 +133,7 @@ export default function Header() {
             <span
               style={{
                 fontSize: 10,
+                color:"white",
                 transform: open ? "rotate(180deg)" : "",
                 transition: "transform 0.2s",
               }}
@@ -166,7 +167,7 @@ export default function Header() {
                   {user.full_name ||
                     `${user.first_name || ""} ${user.last_name || ""}`}
                 </p>
-                <p style={{ margin: 0, fontSize: 12, color: "#888" }}>
+                <p style={{ margin: 0, fontSize: 12, color: "#0c0c0c" }}>
                   {user.email || ""}
                 </p>
               </div>

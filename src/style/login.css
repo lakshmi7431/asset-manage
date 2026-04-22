@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+/* @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
 
 /* ── root ── */
 .login-root {
@@ -65,9 +65,18 @@
   margin-bottom: 10px;
 }
 
-.login-title {
+.login-title1 {
   font-family: 'DM Serif Display', serif;
   font-size: 34px;
+  color: #f5f0e8;
+  line-height: 1.1;
+  margin: 0 0 6px;
+  font-style: italic;
+  ;
+}
+.login-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 24px;
   color: #f5f0e8;
   line-height: 1.1;
   margin: 0 0 6px;
@@ -94,6 +103,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
+  /* color:white; */
 }
 
 .field-wrap {
@@ -344,4 +354,35 @@
 
 .back-btn:hover {
   color: rgba(255,255,255,0.6);
+} */
+/* Merging model.css industrial colors with login.css layout */
+.login-card {
+  background: rgba(19, 22, 29, 0.8); /* Surface color with transparency */
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 48px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.login-input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e8eaf0;
+  font-family: 'IBM Plex Mono', monospace; /* Technical feel */
+}
+
+.login-input:focus {
+  border-color: #4f8aff; /* The Industrial Blue accent */
+  box-shadow: 0 0 0 4px rgba(79, 138, 255, 0.1);
+}
+
+.btn-login {
+  background: #4f8aff;
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }

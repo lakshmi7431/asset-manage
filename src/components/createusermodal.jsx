@@ -181,7 +181,7 @@ function CreateUserModal({ onClose }) {
             <input
               className="field-input"
               type="text"
-              placeholder="+91 98765 43210"
+              placeholder="98765 43210"
               value={number}
               onChange={(e) => setNumber(e.target.value)}
             />
