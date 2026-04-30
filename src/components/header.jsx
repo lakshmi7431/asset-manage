@@ -28,7 +28,7 @@ export default function Header() {
             Authorization: `Bearer ${token}`,
           },
         });
-
+        // console.log(res,"at the header");
         if (!res.ok) {
           throw new Error("Unauthorized");
         }
@@ -170,10 +170,14 @@ export default function Header() {
                 <p style={{ margin: 0, fontSize: 12, color: "#0c0c0c" }}>
                   {user.email || ""}
                 </p>
+               
               </div>
-
+              
+               <p style={{ margin: 0, padding: "12px",fontSize: 12, color: "#0c0c0c" }}>
+                  {user.role_name || ""}
+              </p>
               <div style={{ padding: 6 }}>
-                {["Profile", "Settings"].map((item) => (
+                {/* {["Profile", "Settings"].map((item) => (
                   <button
                     key={item}
                     style={{
@@ -189,7 +193,8 @@ export default function Header() {
                   >
                     {item}
                   </button>
-                ))}
+                
+                ))} */}
 
                 <hr
                   style={{

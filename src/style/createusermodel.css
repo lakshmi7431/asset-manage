@@ -4,7 +4,7 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(0, 0, 0, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -24,18 +24,19 @@
   max-width: 480px;
   max-height: 90vh;
   overflow-y: auto;
-  background: #132131;
-  border: 0.5px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 18px;
   display: flex;
   flex-direction: column;
   animation: modalIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
   font-family: 'DM Sans', sans-serif;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
 }
 
 @keyframes modalIn {
   from { opacity: 0; transform: translateY(20px) scale(0.97); }
-  to   { opacity: 1; transform: translateY(0)    scale(1); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 /* ── modal header ── */
@@ -50,7 +51,7 @@
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.3);
+  color: #94a3b8;
   text-transform: uppercase;
   margin-bottom: 6px;
 }
@@ -58,7 +59,7 @@
 .modal-title {
   font-family: 'DM Serif Display', serif;
   font-size: 26px;
-  color: #f5f0e8;
+  color: #1e293b;
   font-style: italic;
   margin: 0;
   line-height: 1.1;
@@ -67,7 +68,7 @@
 .modal-close {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.3);
+  color: #94a3b8;
   font-size: 16px;
   cursor: pointer;
   padding: 2px 6px;
@@ -79,30 +80,30 @@
 }
 
 .modal-close:hover {
-  color: rgba(255, 255, 255, 0.7);
-  background: rgba(255, 255, 255, 0.06);
+  color: #475569;
+  background: #f1f5f9;
 }
 
 /* ── banners ── */
 .modal-error {
   margin: 16px 32px 0;
-  background: rgba(255, 80, 80, 0.08);
-  border: 0.5px solid rgba(255, 80, 80, 0.2);
+  background: rgba(220, 38, 38, 0.07);
+  border: 1px solid rgba(220, 38, 38, 0.2);
   border-radius: 10px;
   padding: 10px 14px;
   font-size: 13px;
-  color: #ff8080;
+  color: #c0392b;
   animation: shake 0.3s ease;
 }
 
 .modal-success {
   margin: 16px 32px 0;
-  background: rgba(80, 200, 120, 0.08);
-  border: 0.5px solid rgba(80, 200, 120, 0.2);
+  background: rgba(29, 158, 117, 0.08);
+  border: 1px solid rgba(29, 158, 117, 0.2);
   border-radius: 10px;
   padding: 10px 14px;
   font-size: 13px;
-  color: #80d4a0;
+  color: #1D9E75;
 }
 
 @keyframes shake {
@@ -119,7 +120,6 @@
   gap: 14px;
 }
 
-/* two-column row */
 .field-row-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -136,7 +136,7 @@
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.4);
+  color: #64748b;
   text-transform: uppercase;
   display: flex;
   align-items: center;
@@ -144,38 +144,39 @@
 }
 
 .req {
-  color: rgba(255, 100, 100, 0.7);
+  color: #c0392b;
   font-size: 12px;
 }
 
 .field-input {
-  background: rgba(255, 255, 255, 0.04);
-  border: 0.5px solid rgba(255, 255, 255, 0.1);
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
   border-radius: 10px;
   padding: 11px 14px;
   font-size: 13px;
   font-family: 'DM Sans', sans-serif;
-  color: #f5f0e8;
+  color: #1e293b;
   outline: none;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
   width: 100%;
   box-sizing: border-box;
 }
 
 .field-input::placeholder {
-  color: rgba(255, 255, 255, 0.18);
+  color: #94a3b8;
 }
 
 .field-input:focus {
-  border-color: rgba(255, 220, 150, 0.4);
-  background: rgba(255, 220, 150, 0.03);
+  border-color: #1D9E75;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1);
 }
 
 /* select */
 .field-select {
   appearance: none;
   -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(255,255,255,0.3)' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 13px center;
   padding-right: 34px;
@@ -183,13 +184,13 @@
 }
 
 .field-select option {
-  background: #1e1e1e;
-  color: #f5f0e8;
+  background: #ffffff;
+  color: #1e293b;
 }
 
 /* disabled */
 .field-input-disabled {
-  opacity: 0.3;
+  opacity: 0.4;
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -203,13 +204,13 @@
 
 .locked-value {
   font-size: 13px;
-  color: rgba(255, 220, 150, 0.7);
+  color: #1D9E75;
   font-weight: 500;
 }
 
 .locked-hint {
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.2);
+  color: #94a3b8;
 }
 
 /* badge */
@@ -218,9 +219,9 @@
   font-weight: 400;
   letter-spacing: 0.04em;
   text-transform: none;
-  background: rgba(255, 220, 150, 0.08);
-  color: rgba(255, 220, 150, 0.5);
-  border: 0.5px solid rgba(255, 220, 150, 0.15);
+  background: rgba(29, 158, 117, 0.08);
+  color: #1D9E75;
+  border: 1px solid rgba(29, 158, 117, 0.2);
   border-radius: 6px;
   padding: 2px 7px;
 }
@@ -232,17 +233,16 @@
   padding: 20px 32px 28px;
 }
 
-/* primary */
 .btn-create {
   flex: 1;
   padding: 13px;
-  background: #f5f0e8;
+  background: #1D9E75;
   border: none;
   border-radius: 10px;
   font-family: 'DM Sans', sans-serif;
   font-size: 14px;
   font-weight: 500;
-  color: #0f0f0f;
+  color: #ffffff;
   cursor: pointer;
   transition: opacity 0.2s, transform 0.15s;
   letter-spacing: 0.02em;
@@ -262,22 +262,21 @@
   cursor: not-allowed;
 }
 
-/* ghost cancel */
 .btn-cancel {
   padding: 13px 20px;
   background: transparent;
-  border: 0.5px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
   border-radius: 10px;
   font-family: 'DM Sans', sans-serif;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.4);
+  color: #64748b;
   cursor: pointer;
   transition: border-color 0.2s, color 0.2s;
 }
 
 .btn-cancel:hover:not(:disabled) {
-  border-color: rgba(255, 255, 255, 0.2);
-  color: rgba(255, 255, 255, 0.7);
+  border-color: #cbd5e1;
+  color: #334155;
 }
 
 .btn-cancel:disabled {
@@ -285,7 +284,7 @@
   cursor: not-allowed;
 }
 
-/* ── loading spinner (reused from login) ── */
+/* ── loading spinner ── */
 .btn-loading {
   display: flex;
   align-items: center;
@@ -296,8 +295,8 @@
 .spinner {
   width: 13px;
   height: 13px;
-  border: 2px solid rgba(0, 0, 0, 0.2);
-  border-top-color: #0f0f0f;
+  border: 2px solid rgba(29, 158, 117, 0.2);
+  border-top-color: #ffffff;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }

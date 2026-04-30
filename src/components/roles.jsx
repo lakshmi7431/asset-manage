@@ -2,17 +2,23 @@ import { useState, useEffect, useCallback } from "react";
 import "../style/roles.css";
 
 function Roles() {
-  const [roles, setRoles]               = useState([]);
-  const [showRoles, setShowRoles]       = useState(false);
-  const [showAddForm, setShowAddForm]   = useState(false);
-  const [newRoleName, setNewRoleName]   = useState("");
-  const [loading, setLoading]           = useState(false);
-  const [error, setError]               = useState(null);
-  const [submitting, setSubmitting]     = useState(false);
+  const [roles, setRoles] = useState([]);
+  const [showRoles, setShowRoles] = useState(false);
+  const [showAddForm, setShowAddForm] = useState(false);
+
+  const [newRoleName, setNewRoleName] = useState("");
+  const [organizationName, setOrganizationName] = useState(""); // ✅ NEW
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState(null);
+
   const token = localStorage.getItem("token");
 
-  // ── reusable fetch ──
+  // ---------------------------
+  // FETCH ROLES
+  // ---------------------------
   const fetchRoles = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -24,8 +30,9 @@ function Roles() {
           Authorization: `Bearer ${token}`,
         },
       });
-      console.log(token,"at the roles")
+
       if (!response.ok) throw new Error(`Server error: ${response.status}`);
+
       const data = await response.json();
       setRoles(data.data ?? []);
     } catch (err) {
@@ -35,28 +42,34 @@ function Roles() {
     }
   }, [token]);
 
-  // fetch on mount
-  useEffect(() => { fetchRoles(); }, [fetchRoles]);
+  useEffect(() => {
+    fetchRoles();
+  }, [fetchRoles]);
 
-  // polling every 10s
   useEffect(() => {
     const interval = setInterval(() => fetchRoles(), 10000);
     return () => clearInterval(interval);
   }, [fetchRoles]);
 
-  // re-fetch on tab focus
   useEffect(() => {
     const handleFocus = () => fetchRoles();
     window.addEventListener("focus", handleFocus);
     return () => window.removeEventListener("focus", handleFocus);
   }, [fetchRoles]);
 
-  // ── add role ──
+  // ---------------------------
+  // ADD ROLE
+  // ---------------------------
   const handleAddRole = async () => {
-    if (!newRoleName.trim()) return;
+    if (!newRoleName.trim()) {
+      setError("Role name is required");
+      return;
+    }
+
     setSubmitting(true);
     setSuccessMessage(null);
     setError(null);
+
     try {
       const response = await fetch("http://127.0.0.1:8000/api/users/roles", {
         method: "POST",
@@ -64,18 +77,25 @@ function Roles() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ name: newRoleName }),
+        body: JSON.stringify({
+          name: newRoleName,
+          organization_name: organizationName || null, // ✅ NEW
+        }),
       });
-      
+
       if (!response.ok) throw new Error(`Failed to add: ${response.status}`);
+
       await fetchRoles();
+
       setSuccessMessage(`Role "${newRoleName}" created successfully!`);
       setNewRoleName("");
+      setOrganizationName(""); // ✅ RESET
       setShowAddForm(false);
+
       setTimeout(() => {
         setSuccessMessage(null);
-        // setShowAddForm(false);
       }, 3000);
+
     } catch (err) {
       setError(err.message);
     } finally {
@@ -86,43 +106,51 @@ function Roles() {
   return (
     <div className="page">
 
-      {/* ── page header ── */}
+      {/* HEADER */}
       <div className="page-header">
         <h2 className="page-title">Roles</h2>
+
         <div className="page-actions">
           <button
             className="btn-outline"
-            onClick={() => { setShowRoles(!showRoles); setShowAddForm(false); }}
+            onClick={() => {
+              setShowRoles(!showRoles);
+              setShowAddForm(false);
+            }}
           >
             {showRoles ? "Hide list" : "List roles"}
           </button>
+
           <button
             className="btn-primary"
-            onClick={() => { setShowAddForm(!showAddForm); setShowRoles(false); }}
+            onClick={() => {
+              setShowAddForm(!showAddForm);
+              setShowRoles(false);
+            }}
           >
             + Add role
           </button>
         </div>
-        
       </div>
-      {successMessage && (
-         <div className="success-banner" style={{
-              backgroundColor: '#045635',
-              color: 'white',
-              padding: '12px 16px',
-              borderRadius: '6px',
-              marginBottom: '16px',
-              fontWeight: '500'
-        }}>
-     {successMessage}
-  </div>
-)}
-      
 
-      {/* ── error banner ── */}
+      {/* SUCCESS */}
+      {successMessage && (
+        <div className="success-banner" style={{
+          backgroundColor: '#045635',
+          color: 'white',
+          padding: '12px 16px',
+          borderRadius: '6px',
+          marginBottom: '16px',
+          fontWeight: '500'
+        }}>
+          {successMessage}
+        </div>
+      )}
+
+      {/* ERROR */}
       {error && <div className="error-banner">Error: {error}</div>}
 
-      {/* ── roles table ── */}
+      {/* ROLES TABLE */}
       {showRoles && (
         <div className="table-wrap">
           {loading ? (
@@ -135,13 +163,16 @@ function Roles() {
                 <tr>
                   <th>ID</th>
                   <th>Role name</th>
+                  <th>Organization</th>
                 </tr>
               </thead>
+
               <tbody>
                 {roles.map((role) => (
                   <tr key={role.id}>
                     <td className="td-muted">{role.id}</td>
                     <td>{role.name}</td>
+                    <td>{role.organization_name || role.organization_id || "N/A"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -150,10 +181,12 @@ function Roles() {
         </div>
       )}
 
-      {/* ── add form ── */}
+      {/* ADD ROLE FORM */}
       {showAddForm && (
         <div className="form-card">
           <p className="form-title">New role</p>
+
+          {/* ROLE NAME */}
           <div className="form-field">
             <label className="form-label">Role name</label>
             <input
@@ -166,6 +199,20 @@ function Roles() {
               autoFocus
             />
           </div>
+
+          {/* ✅ NEW ORGANIZATION FIELD */}
+          <div className="form-field">
+            <label className="form-label">Organization name</label>
+            <input
+              className="form-input"
+              type="text"
+              placeholder="e.g. Geekbull Pvt Ltd"
+              value={organizationName}
+              onChange={(e) => setOrganizationName(e.target.value)}
+            />
+          </div>
+
+          {/* ACTIONS */}
           <div className="form-actions">
             <button
               className="btn-primary"
@@ -174,9 +221,15 @@ function Roles() {
             >
               {submitting ? "Saving..." : "Save role"}
             </button>
+
             <button
               className="btn-ghost"
-              onClick={() => { setShowAddForm(false); setNewRoleName(""); setError(null); }}
+              onClick={() => {
+                setShowAddForm(false);
+                setNewRoleName("");
+                setOrganizationName(""); // ✅ reset
+                setError(null);
+              }}
               disabled={submitting}
             >
               Cancel

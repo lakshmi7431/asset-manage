@@ -10,7 +10,7 @@ function Sidebar({ isSuperUser }) {
   return (
     <div className="sidebar">
 
-      <div className="sb-section-label">Navigation</div>
+      <div className="sb-section-label"></div>
 
       {/* Users — superuser only */}
       {/* {!isSuperUser && (

@@ -331,7 +331,7 @@ export default function AssetForm() {
                         <label className="af-field-label">
                           {field.replace(/_/g, " ")}
                           <span className="af-type-badge">
-                            {inputType === "number" ? "num" : inputType === "checkbox" ? "bool" : "str"}
+                            {inputType === "number" ? "(num)" : inputType === "checkbox" ? "(bool)" : "(str)"}
                           </span>
                         </label>
                         {inputType === "checkbox" ? (
@@ -458,7 +458,7 @@ export default function AssetForm() {
                       }}>
                         {Object.values(asset).map((val, j) => (
                           <td key={j} style={{
-                            padding: "9px 12px", color: "#e2e8f0",
+                            padding: "9px 12px", color: "#0e0e0f",
                             whiteSpace: "nowrap"
                           }}>
                             {typeof val === "boolean"

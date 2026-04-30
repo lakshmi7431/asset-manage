@@ -1,17 +1,14 @@
 /* ─────────────────────────────────────────
-   pages.css
+   pages.css  — Light Theme
    Shared styles for Roles, Organizations,
    and Assets pages.
-   Import this in each page's CSS file.
 ───────────────────────────────────────── */
 
-/* ── page wrapper ── */
 .page {
   padding: 28px 32px;
   max-width: 960px;
 }
 
-/* ── page header row ── */
 .page-header {
   display: flex;
   align-items: center;
@@ -19,30 +16,27 @@
   margin-bottom: 24px;
   flex-wrap: wrap;
   gap: 15px;
-  width:80vw;
+  width: 80vw;
 }
 
 .page-title {
   font-size: 20px;
-  font-weight: 500;
-  color: #f1f5f9;
+  font-weight: 600;
+  color: #1e293b;
   margin: 0;
-  gap:10px;
+  gap: 10px;
 }
-.list-assest{
+
+.list-assest {
   display: flex;
   padding-left: 30px;
-  
-  /* gap: 40px; */
   flex-wrap: wrap;
-  /* padding:30px; */
-  
 }
+
 .page-actions {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  
 }
 
 /* ── buttons ── */
@@ -69,9 +63,9 @@
 
 .btn-outline {
   padding: 8px 18px;
-  background-color: transparent;
-  color: #cbd5e1;
-  border: 0.5px solid #475569;
+  background-color: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
   border-radius: 6px;
   font-size: 13px;
   cursor: pointer;
@@ -79,21 +73,21 @@
 }
 
 .btn-outline:hover:not(:disabled) {
-  background-color: rgba(255, 255, 255, 0.07);
+  background-color: #f8fafc;
   border-color: #94a3b8;
 }
 
 .btn-outline.active {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: #94a3b8;
-  color: #f1f5f9;
+  background-color: #e8f5f0;
+  border-color: #1D9E75;
+  color: #1D9E75;
 }
 
 .btn-ghost {
   padding: 8px 18px;
   background-color: transparent;
-  color: #94a3b8;
-  border: 0.5px solid #334155;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
   border-radius: 6px;
   font-size: 13px;
   cursor: pointer;
@@ -101,8 +95,8 @@
 }
 
 .btn-ghost:hover:not(:disabled) {
-  border-color: #475569;
-  color: #cbd5e1;
+  border-color: #cbd5e1;
+  color: #334155;
 }
 
 .btn-ghost:disabled {
@@ -112,58 +106,58 @@
 
 /* ── banners ── */
 .error-banner {
-  background: rgba(226, 75, 74, 0.1);
-  border: 0.5px solid rgba(226, 75, 74, 0.3);
+  background: rgba(226, 75, 74, 0.08);
+  border: 1px solid rgba(226, 75, 74, 0.25);
   border-radius: 8px;
   padding: 10px 14px;
   font-size: 13px;
-  color: #f09595;
+  color: #c0392b;
   margin-bottom: 16px;
 }
 
 .info-banner {
-  background: rgba(55, 138, 221, 0.08);
-  border: 0.5px solid rgba(55, 138, 221, 0.25);
+  background: rgba(29, 158, 117, 0.07);
+  border: 1px solid rgba(29, 158, 117, 0.2);
   border-radius: 8px;
   padding: 10px 14px;
   font-size: 13px;
-  color: #85b7eb;
+  color: #1D9E75;
   margin-bottom: 16px;
 }
 
 /* ── table ── */
 .table-wrap {
-  /* width:80vw; */
   margin-top: 4px;
-  border: 0.5px solid #1e293b;
+  border: 1px solid #e2e8f0;
   border-radius: 10px;
   overflow: hidden;
+  background: #ffffff;
 }
 
 .data-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 13px;
-  background-color: #11151c1b;
+  background-color: #ffffff;
 }
 
 .data-table th {
   text-align: left;
   padding: 10px 14px;
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #101111;
-  background-color: rgba(255,255,255,0.03);
-  border-bottom: 0.5px solid #010205;
+  color: #64748b;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .data-table td {
   padding: 11px 14px;
-  color: #eef0f3;
-  border-bottom: 0.5px solid #020508;
-  background-color: #0a0a0a67;
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+  background-color: #ffffff;
 }
 
 .data-table tbody tr:last-child td {
@@ -171,23 +165,23 @@
 }
 
 .data-table tbody tr:hover {
-  background: rgba(255, 255, 255, 0.03);
+  background: #f8fafc;
 }
 
 .td-muted {
-  color: #f9f9f9 !important;
+  color: #64748b !important;
   font-size: 12px;
 }
 
 .td-mono {
   font-family: 'Courier New', Courier, monospace;
   font-size: 12px;
-  color: #94a3b8 !important;
+  color: #475569 !important;
 }
 
 .state-msg {
   padding: 20px 16px;
-  color: #e1e4e8;
+  color: #94a3b8;
   font-size: 13px;
   text-align: center;
 }
@@ -202,49 +196,49 @@
 }
 
 .badge-free {
-  background: rgba(29, 158, 117, 0.15);
-  color: #5DCAA5;
+  background: rgba(29, 158, 117, 0.12);
+  color: #1D9E75;
 }
 
 .badge-assigned {
-  background: rgba(55, 138, 221, 0.15);
-  color: #85b7eb;
+  background: rgba(55, 138, 221, 0.12);
+  color: #2563eb;
 }
 
 .badge-active {
-  background: rgba(29, 158, 117, 0.15);
-  color: #5DCAA5;
+  background: rgba(29, 158, 117, 0.12);
+  color: #1D9E75;
 }
 
 .badge-inactive {
-  background: rgba(226, 75, 74, 0.12);
-  color: #f09595;
+  background: rgba(226, 75, 74, 0.1);
+  color: #c0392b;
 }
 
 .badge-condition-excellent {
-  background: rgba(29, 158, 117, 0.15);
-  color: #5DCAA5;
+  background: rgba(29, 158, 117, 0.12);
+  color: #1D9E75;
 }
 
 .badge-condition-good {
-  background: rgba(55, 138, 221, 0.12);
-  color: #85b7eb;
+  background: rgba(55, 138, 221, 0.1);
+  color: #2563eb;
 }
 
 .badge-condition-fair {
-  background: rgba(239, 159, 39, 0.15);
-  color: #EF9F27;
+  background: rgba(239, 159, 39, 0.12);
+  color: #d97706;
 }
 
 .badge-condition-poor {
-  background: rgba(226, 75, 74, 0.12);
-  color: #f09595;
+  background: rgba(226, 75, 74, 0.1);
+  color: #c0392b;
 }
 
 /* ── form card ── */
 .form-card {
-  background: #0f172a;
-  border: 0.5px solid #1e293b;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 10px;
   padding: 24px;
   margin-top: 4px;
@@ -253,8 +247,8 @@
 
 .form-title {
   font-size: 14px;
-  font-weight: 500;
-  color: #f1f5f9;
+  font-weight: 600;
+  color: #1e293b;
   margin: 0 0 20px;
 }
 
@@ -274,35 +268,37 @@
 
 .form-label {
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #64748b;
 }
 
 .required {
-  color: #f09595;
+  color: #c0392b;
 }
 
 .form-input {
-  background: #1e293b;
-  border: 0.5px solid #334155;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
   border-radius: 7px;
   padding: 10px 13px;
   font-size: 13px;
-  color: #e2e8f0;
+  color: #1e293b;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
   width: 100%;
   box-sizing: border-box;
 }
 
 .form-input::placeholder {
-  color: #475569;
+  color: #94a3b8;
 }
 
 .form-input:focus {
   border-color: #1D9E75;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1);
 }
 
 .form-select {
@@ -316,8 +312,8 @@
 }
 
 .form-select option {
-  background: #101722;
-  color: #f7f0f0;
+  background: #ffffff;
+  color: #1e293b;
 }
 
 .form-actions {
@@ -330,10 +326,11 @@
 .log-note {
   padding: 10px 14px;
   font-size: 12px;
-  color: #475569;
-  background: #0f141e;
-  border-bottom: 0.5px solid #1e293b;
+  color: #64748b;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
 }
+
 .main-content {
   flex: 1;
   height: 100vh;

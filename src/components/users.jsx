@@ -30,6 +30,25 @@ function Users() {
   // } catch {
   //   isSuperUser = false;
   // }
+ const handleToggleUserStatus = async (user) => {
+  const response = await fetch(
+    `http://127.0.0.1:8000/api/users/${user.id}`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        is_active: !user.is_active,
+      }),
+    }
+  );
+
+  if (!response.ok) throw new Error("Failed to update user status");
+
+  await fetchUsers();
+};
  useEffect(() => {
     if (location.state?.openAddUser) {
       openPanel("add");
@@ -165,7 +184,7 @@ function Users() {
       }, 2000);
     console.log
     } catch (err) {
-      
+      //  print(err,"at the error")
       setFormError("Failed to create user. Please try again.");
     } finally {
       setSubmitting(false);
@@ -224,9 +243,10 @@ function Users() {
                   <th>Phone</th>
                   {/* <th>Super user</th> */}
                   <th>Role</th>
-                  <th>STATUS</th>
                   <th>created</th>
                   <th>updated</th>
+                  <th>STATUS</th>
+                  <th>Action</th>
                   {/* <th>Role</th> */}
                 </tr>
               </thead>
@@ -249,11 +269,7 @@ function Users() {
                         {u.role_name || "N/A"}
                       </span>
                     </td>
-                    <td>
-                      <span className={u.is_active ? "badge badge-active" : "badge badge-inactive"}>
-                        {u.is_active ? "Active" : "Inactive"}
-                      </span>
-                    </td>
+                   
                     <td>
                       <span className="badge">
                                 {u.created_at ? new Date(u.created_at).toLocaleDateString() : "N/A"}
@@ -264,6 +280,17 @@ function Users() {
                                 {u.updated_at ? new Date(u.updated_at).toLocaleDateString() : "N/A"}
                         </span>
                     </td>
+                     <td>
+                        <span className={u.is_active ? "badge-active" : "badge-inactive"}>
+                          {u.is_active ? "Active" : "Inactive"}
+                        </span>
+                      </td>
+
+                      <td>
+                        <button onClick={() => handleToggleUserStatus(u)}>
+                          {u.is_active ? "Deactivate" : "Activate"}
+                        </button>
+                      </td>
 
                   </tr>
                 ))}

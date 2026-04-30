@@ -3,23 +3,24 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 28px;
-  background: #1e293b;
+  background: #ffffff;
   height: 15vh;
   position: sticky;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
 
 .header-title {
-  color: rgb(239, 233, 233);
+  color: #1e293b;
   font-size: 22px;
-  font-weight: 500;
+  font-weight: 600;
   margin: 0;
 }
 
-/* ── + Create user — top-right, superuser only ── */
 .header-create-btn {
   padding: 9px 20px;
-  background: #f5f0e8;
-  color: #0f0f0f;
+  background: #1D9E75;
+  color: #ffffff;
   border: none;
   border-radius: 8px;
   font-size: 13px;
@@ -38,6 +39,7 @@
 .header-create-btn:active {
   transform: translateY(0);
 }
+
 .header-left {
   display: flex;
   flex-direction: column;
@@ -52,15 +54,16 @@
 }
 
 .header-user-name {
-  color: #e2e8f0;
+  color: #1e293b;
   font-size: 13px;
   font-weight: 500;
 }
 
 .header-user-role {
-  color: #94a3b8;
+  color: #64748b;
   font-size: 11px;
-  background: #334155;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   padding: 2px 8px;
   border-radius: 20px;
 }
