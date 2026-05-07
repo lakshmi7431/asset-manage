@@ -5,7 +5,7 @@ import "../style/model.css";
 const API_BASE = "http://127.0.0.1:8000/api/assets";
 
 function authHeaders() {
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
   return {
     "Content-Type": "application/json",
     Authorization: `Bearer ${token}`,

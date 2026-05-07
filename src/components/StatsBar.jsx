@@ -4,7 +4,7 @@ import "../style/stats.css";
 export default function StatsBar() {
   const [stats, setStats] = useState({ total: 0, assigned: 0, unassigned: 0 });
   const [loading, setLoading] = useState(true);
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   useEffect(() => {
     fetchStats();

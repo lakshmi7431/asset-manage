@@ -15,7 +15,7 @@ function CreateUserModal({ onClose }) {
   const [regError, setRegError]                 = useState(null);
   const [regSuccess, setRegSuccess]             = useState(false);
 
-  const token        = localStorage.getItem("token");
+  const token        = sessionStorage.getItem("token");
   const isSuperAdmin = roleName === "superadmin";
 
   // ── superadmin role rules ──

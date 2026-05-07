@@ -7,7 +7,7 @@ import "../style/layout.css";
 function Layout() {
 
   // ✅ DEFINE TOKEN HERE (global inside component)
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   const [isLoggedIn, setIsLoggedIn] = useState(!!token);
   const [isSuperUser, setIsSuperUser] = useState(false);

@@ -16,7 +16,7 @@ export default function Header() {
 
     const fetchUser = async () => {
       try {
-        const token = localStorage.getItem("token");
+        const token = sessionStorage.getItem("token");
 
         if (!token) {
           navigate("/app/assets");
@@ -69,7 +69,7 @@ export default function Header() {
 
   // ✅ Logout
   const handleLogout = () => {
-    localStorage.removeItem("token");
+    sessionStorage.removeItem("token");
     // navigate("/"); // ✅ better than window reload
      window.location.href = "/";
   };

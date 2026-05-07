@@ -44,7 +44,7 @@ function Login({ onLoginSuccess }) {
       const data = await response.json();
 
       if (data.access_token) {
-        localStorage.setItem("token", data.access_token);
+        sessionStorage.setItem("token", data.access_token);
 
         // ── decode the token to read is_super_user ──
         // your backend puts  "role": "superadmin"  OR  "is_super_user": true

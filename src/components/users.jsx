@@ -20,7 +20,7 @@ function Users() {
   const navigate = useNavigate();
   const location=useLocation();
   // ── check superuser access ──
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   // decode JWT to verify superuser on this page too
   // let isSuperUser = false;

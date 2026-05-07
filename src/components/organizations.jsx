@@ -10,7 +10,7 @@ function Organizations() {
   const [error, setError]                         = useState(null);
   const [submitting, setSubmitting]               = useState(false);
   const [successMessage, setSuccessMessage] = useState(null);
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   // ── reusable fetch ──
   const fetchOrganizations = useCallback(async () => {

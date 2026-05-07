@@ -4,7 +4,7 @@ function AssetHistory({ assetId, onClose }) {
   const [history, setHistory] = useState([]);
   const [timeline, setTimeline] = useState([]);
   const [loading, setLoading] = useState(false);
-  const token = localStorage.getItem("token");
+  const token = sessionStorage.getItem("token");
 
   useEffect(() => {
     if (!assetId) return;
